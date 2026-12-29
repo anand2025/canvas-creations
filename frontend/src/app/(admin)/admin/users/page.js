@@ -120,10 +120,10 @@ export default function AdminUsers() {
           <table className="w-full text-left">
              <thead className="bg-secondary-bg border-b border-[var(--border-color)]">
               <tr>
-                <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">User ID</th>
-                <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Email</th>
-                <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Role</th>
-                <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Status</th>
+                <th className="px-4 sm:px-6 py-3 sm:py-4 text-xs font-bold text-gray-500 uppercase tracking-wider whitespace-nowrap">User ID</th>
+                <th className="px-4 sm:px-6 py-3 sm:py-4 text-xs font-bold text-gray-500 uppercase tracking-wider whitespace-nowrap">Email</th>
+                <th className="px-4 sm:px-6 py-3 sm:py-4 text-xs font-bold text-gray-500 uppercase tracking-wider whitespace-nowrap">Role</th>
+                <th className="px-4 sm:px-6 py-3 sm:py-4 text-xs font-bold text-gray-500 uppercase tracking-wider whitespace-nowrap">Status</th>
               </tr>
             </thead>
             <tbody className="divide-y border-[var(--border-color)]">

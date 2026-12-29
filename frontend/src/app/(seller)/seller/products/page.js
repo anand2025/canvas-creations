@@ -25,11 +25,11 @@ const SellerProductsPage = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
         <h1 className="text-2xl font-bold">My Products</h1>
         <Link 
           href="/seller/products/add"
-          className="bg-vibrant-teal text-white px-6 py-3 rounded-xl font-bold hover:bg-vibrant-teal/90 transition-all shadow-lg shadow-teal-500/20"
+          className="bg-vibrant-teal text-white px-6 py-3 rounded-xl font-bold hover:bg-vibrant-teal/90 transition-all shadow-lg shadow-teal-500/20 text-center"
         >
           Add New Product
         </Link>

@@ -41,13 +41,13 @@ export default function AdminOrders() {
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap gap-4 items-center bg-card p-4 rounded-2xl border border-[var(--border-color)] shadow-sm">
-        <div className="flex items-center gap-2">
-            <span className="text-sm font-bold uppercase tracking-widest text-foreground/40">Status:</span>
+      <div className="flex flex-wrap gap-3 sm:gap-4 items-center bg-card p-4 rounded-2xl border border-[var(--border-color)] shadow-sm">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
+            <span className="text-xs sm:text-sm font-bold uppercase tracking-widest text-foreground/40 whitespace-nowrap">Status:</span>
             <select 
                 value={status} 
                 onChange={(e) => setStatus(e.target.value)}
-                className="bg-secondary-bg border-[var(--border-color)] rounded-xl text-sm font-bold px-4 py-2 focus:ring-vibrant-teal text-foreground"
+                className="flex-1 sm:flex-none bg-secondary-bg border-[var(--border-color)] rounded-xl text-sm font-bold px-3 sm:px-4 py-2 focus:ring-vibrant-teal text-foreground"
             >
                 <option value="">All Status</option>
                 <option value="pending">Pending</option>
@@ -58,12 +58,12 @@ export default function AdminOrders() {
             </select>
         </div>
 
-        <div className="flex items-center gap-2 text-foreground/40">
-            <span className="text-sm font-bold uppercase tracking-widest">Time:</span>
+        <div className="flex items-center gap-2 text-foreground/40 w-full sm:w-auto">
+            <span className="text-xs sm:text-sm font-bold uppercase tracking-widest whitespace-nowrap">Time:</span>
             <select 
                 value={timeRange} 
                 onChange={(e) => setTimeRange(e.target.value)}
-                className="bg-secondary-bg border-[var(--border-color)] rounded-xl text-sm font-bold px-4 py-2 focus:ring-vibrant-teal text-foreground"
+                className="flex-1 sm:flex-none bg-secondary-bg border-[var(--border-color)] rounded-xl text-sm font-bold px-3 sm:px-4 py-2 focus:ring-vibrant-teal text-foreground"
             >
                 <option value="all">All Time</option>
                 <option value="today">Today</option>
@@ -72,7 +72,7 @@ export default function AdminOrders() {
             </select>
         </div>
         
-        <div className="ml-auto text-sm font-bold text-foreground/40 uppercase tracking-widest">
+        <div className="w-full sm:w-auto sm:ml-auto text-xs sm:text-sm font-bold text-foreground/40 uppercase tracking-widest">
             Total Results: <span className="text-foreground">{pagination.total_count}</span>
         </div>
       </div>
@@ -86,20 +86,20 @@ export default function AdminOrders() {
 
       {/* Pagination Controls */}
       {pagination.total_pages > 1 && (
-        <div className="flex items-center justify-center gap-4 mt-8">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 mt-8">
             <button 
                 onClick={() => setPage(p => Math.max(1, p - 1))}
                 disabled={page === 1}
-                className="px-6 py-2 rounded-xl bg-card border border-[var(--border-color)] font-bold text-sm uppercase tracking-widest disabled:opacity-30 hover:bg-secondary-bg transition-colors text-foreground"
+                className="px-4 sm:px-6 py-2 rounded-xl bg-card border border-[var(--border-color)] font-bold text-xs sm:text-sm uppercase tracking-widest disabled:opacity-30 hover:bg-secondary-bg transition-colors text-foreground"
             >
                 Previous
             </button>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-2">
                 {[...Array(pagination.total_pages)].map((_, i) => (
                     <button
                         key={i + 1}
                         onClick={() => setPage(i + 1)}
-                        className={`w-10 h-10 rounded-lg font-black text-sm transition-all ${page === i + 1 ? 'bg-vibrant-teal text-white shadow-lg' : 'bg-card border border-[var(--border-color)] text-foreground/40 hover:text-foreground'}`}
+                        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg font-black text-xs sm:text-sm transition-all ${page === i + 1 ? 'bg-vibrant-teal text-white shadow-lg' : 'bg-card border border-[var(--border-color)] text-foreground/40 hover:text-foreground'}`}
                     >
                         {i + 1}
                     </button>
@@ -108,7 +108,7 @@ export default function AdminOrders() {
             <button 
                 onClick={() => setPage(p => Math.min(pagination.total_pages, p + 1))}
                 disabled={page === pagination.total_pages}
-                className="px-6 py-2 rounded-xl bg-card border border-[var(--border-color)] font-bold text-sm uppercase tracking-widest disabled:opacity-30 hover:bg-secondary-bg transition-colors text-foreground"
+                className="px-4 sm:px-6 py-2 rounded-xl bg-card border border-[var(--border-color)] font-bold text-xs sm:text-sm uppercase tracking-widest disabled:opacity-30 hover:bg-secondary-bg transition-colors text-foreground"
             >
                 Next
             </button>

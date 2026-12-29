@@ -85,21 +85,21 @@ function ShopContent() {
   };
 
   return (
-    <div className="bg-background min-h-screen py-20 px-6">
+    <div className="bg-background min-h-screen py-10 sm:py-16 md:py-20 px-4 sm:px-6">
       <div className="container mx-auto">
-        <header className="mb-16">
-          <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">OUR <span className="text-vibrant-teal italic">COLLECTION.</span></h1>
-          <p className="text-xl text-foreground/80 max-w-2xl">Browse our unique collection of hand-painted mini canvases and artistic creations, where every piece tells a story.</p>
+        <header className="mb-10 sm:mb-16">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black mb-4 sm:mb-6 tracking-tighter">OUR <span className="text-vibrant-teal italic">COLLECTION.</span></h1>
+          <p className="text-base sm:text-xl text-foreground/80 max-w-2xl">Browse our unique collection of hand-painted mini canvases and artistic creations, where every piece tells a story.</p>
         </header>
 
         {/* Filters and Sorting */}
-        <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-12 border-b border-[var(--border-color)] pb-8">
-          <div className="flex flex-wrap gap-4">
+        <div className="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4 sm:gap-8 mb-8 sm:mb-12 border-b border-[var(--border-color)] pb-6 sm:pb-8">
+          <div className="flex flex-wrap gap-2 sm:gap-3">
             {categories.map((cat) => (
               <button 
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-6 py-2 rounded-full font-bold text-sm transition-all ${
+                className={`px-4 sm:px-6 py-2 rounded-full font-bold text-xs sm:text-sm transition-all ${
                   selectedCategory === cat 
                     ? "bg-vibrant-pink text-white shadow-[0_10px_20px_rgba(255,0,127,0.3)]" 
                     : "bg-secondary-bg hover:bg-secondary-hover"
@@ -110,12 +110,12 @@ function ShopContent() {
             ))}
           </div>
           
-          <div className="flex items-center gap-4 w-full md:w-auto">
-            <span className="text-sm font-bold text-foreground/40 uppercase tracking-widest">Sort By:</span>
+          <div className="flex items-center gap-3 sm:gap-4 w-full md:w-auto">
+            <span className="text-xs sm:text-sm font-bold text-foreground/40 uppercase tracking-widest whitespace-nowrap">Sort By:</span>
             <select 
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="flex-1 md:flex-none px-4 py-2 bg-secondary-bg rounded-full font-bold text-sm focus:outline-none focus:ring-2 ring-vibrant-teal"
+                className="flex-1 md:flex-none min-w-0 px-4 py-2 bg-secondary-bg rounded-full font-bold text-xs sm:text-sm focus:outline-none focus:ring-2 ring-vibrant-teal"
             >
               <option value="newest">Newest First</option>
               <option value="price_asc">Price: Low to High</option>
@@ -144,16 +144,16 @@ function ShopContent() {
         {!loading && !error && (
           <>
             {products.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-12">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
                 {products.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
               </div>
             ) : (
-              <div className="text-center py-20 bg-secondary-bg rounded-[40px] border-2 border-dashed border-[var(--border-color)]">
-                <div className="text-6xl mb-6 opacity-20">🎨</div>
-                <h3 className="text-2xl font-black mb-2 uppercase tracking-tighter">No products found</h3>
-                <p className="text-foreground/60">We&apos;re currently preparing new canvases. Check back soon!</p>
+              <div className="text-center py-14 sm:py-20 px-4 bg-secondary-bg rounded-[28px] sm:rounded-[40px] border-2 border-dashed border-[var(--border-color)]">
+                <div className="text-5xl sm:text-6xl mb-4 sm:mb-6 opacity-20">🎨</div>
+                <h3 className="text-xl sm:text-2xl font-black mb-2 uppercase tracking-tighter">No products found</h3>
+                <p className="text-sm sm:text-base text-foreground/60">We&apos;re currently preparing new canvases. Check back soon!</p>
               </div>
             )}
           </>
@@ -161,11 +161,11 @@ function ShopContent() {
         
         {/* Load More */}
         {products.length > 0 && hasMore && !loading && (
-          <div className="mt-20 text-center">
+          <div className="mt-12 sm:mt-20 text-center">
             <button 
               onClick={loadMore}
               disabled={loadingMore}
-              className={`px-12 py-4 rounded-full border-2 border-foreground font-black transition-all ${
+              className={`w-full sm:w-auto px-8 sm:px-12 py-3.5 sm:py-4 rounded-full border-2 border-foreground font-black transition-all ${
                 loadingMore 
                   ? "bg-foreground/5 text-foreground/50 cursor-not-allowed" 
                   : "hover:bg-foreground hover:text-background"

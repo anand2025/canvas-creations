@@ -3,6 +3,7 @@ import React from 'react';
 
 const StarRating = ({ rating, setRating, readOnly = false, size = "md" }) => {
   const sizes = {
+    xs: "w-3.5 h-3.5",
     sm: "w-4 h-4",
     md: "w-6 h-6",
     lg: "w-8 h-8"

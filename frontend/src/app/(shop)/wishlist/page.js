@@ -60,23 +60,23 @@ export default function WishlistPage() {
     }
 
     return (
-        <div className="min-h-screen bg-background py-20 px-4 md:px-8">
+        <div className="min-h-screen bg-background py-10 sm:py-16 md:py-20 px-4 md:px-8">
             <div className="container mx-auto">
-                <div className="mb-16">
-                    <h1 className="text-5xl md:text-7xl font-black tracking-tighter uppercase mb-4">
+                <div className="mb-10 sm:mb-16">
+                    <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter uppercase mb-3 sm:mb-4">
                         YOUR <span className="text-red-500">WISHLIST.</span>
                     </h1>
-                    <p className="text-xl text-foreground/50 font-medium">Items you&apos;ve fallen in love with.</p>
+                    <p className="text-base sm:text-xl text-foreground/50 font-medium">Items you&apos;ve fallen in love with.</p>
                 </div>
 
                 {wishlistItems.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
                         {wishlistItems.map((product) => (
                             <ProductCard key={product.id} product={product} />
                         ))}
                     </div>
                 ) : (
-                    <div className="py-20 text-center border-2 border-dashed border-[var(--border-color)] rounded-[40px]">
+                    <div className="py-14 sm:py-20 px-4 text-center border-2 border-dashed border-[var(--border-color)] rounded-[28px] sm:rounded-[40px]">
                         <div className="mb-6 inline-flex p-6 rounded-full bg-secondary-bg text-zinc-300">
                             <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />

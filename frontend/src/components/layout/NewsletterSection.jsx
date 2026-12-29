@@ -33,18 +33,18 @@ export default function NewsletterSection() {
     };
 
     return (
-        <section className="py-24 px-6">
+        <section className="py-14 sm:py-20 md:py-24 px-4 sm:px-6">
             <div className="container mx-auto">
-                <div className="relative rounded-[40px] bg-vibrant-gradient p-12 md:p-20 overflow-hidden shadow-[0_40px_80px_rgba(255,0,127,0.3)]">
+                <div className="relative rounded-[28px] sm:rounded-[40px] bg-vibrant-gradient p-6 sm:p-10 md:p-20 overflow-hidden shadow-[0_40px_80px_rgba(255,0,127,0.3)]">
                     <div className="relative z-10 max-w-2xl text-white">
-                        <h2 className="text-4xl md:text-6xl font-black mb-6 leading-tight">
-                            READY TO ADD SOME <br /><span className="text-vibrant-yellow italic">COLOR?</span>
+                        <h2 className="text-2xl sm:text-4xl md:text-6xl font-black mb-4 sm:mb-6 leading-tight">
+                            READY TO ADD SOME <br className="hidden sm:block" /><span className="text-vibrant-yellow italic">COLOR?</span>
                         </h2>
-                        <p className="text-xl opacity-90 mb-10">
+                        <p className="text-base sm:text-xl opacity-90 mb-6 sm:mb-10">
                             Join our newsletter and stay updated with our latest collections and offers.
                         </p>
 
-                        <form onSubmit={handleNewsletterSubscribe} className="flex flex-col sm:flex-row gap-4">
+                        <form onSubmit={handleNewsletterSubscribe} className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                             <div className="flex-1 relative">
                                 <input
                                     type="email"
@@ -52,14 +52,14 @@ export default function NewsletterSection() {
                                     value={newsletterEmail}
                                     onChange={(e) => setNewsletterEmail(e.target.value)}
                                     placeholder="Enter your email"
-                                    className="w-full px-8 py-4 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 placeholder:text-white/60 focus:outline-none focus:ring-2 ring-vibrant-yellow font-medium"
+                                    className="w-full px-5 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 placeholder:text-white/60 focus:outline-none focus:ring-2 ring-vibrant-yellow font-medium text-sm sm:text-base"
                                     disabled={subscribing}
                                 />
                             </div>
                             <button
                                 type="submit"
                                 disabled={subscribing}
-                                className="px-10 py-4 rounded-2xl bg-white text-vibrant-pink font-black hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:scale-100"
+                                className="w-full sm:w-auto px-8 sm:px-10 py-3.5 sm:py-4 rounded-2xl bg-white text-vibrant-pink font-black hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:scale-100 text-sm sm:text-base"
                             >
                                 {subscribing ? "Subscribing..." : "Subscribe"}
                             </button>

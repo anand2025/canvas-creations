@@ -38,23 +38,23 @@ const ConfirmModal = ({
       />
       
       {/* Modal Card */}
-      <div className="relative w-full max-w-md bg-card border border-[var(--border-color)] rounded-[2.5rem] shadow-2xl p-8 animate-in fade-in zoom-in duration-300">
-        <div className="text-center space-y-6">
+      <div className="relative w-full max-w-md bg-card border border-[var(--border-color)] rounded-3xl sm:rounded-[2.5rem] shadow-2xl p-6 sm:p-8 animate-in fade-in zoom-in duration-300">
+        <div className="text-center space-y-5 sm:space-y-6">
           {/* Icon/Visual */}
-          <div className={`w-20 h-20 mx-auto rounded-full flex items-center justify-center text-3xl mb-4 ${getTypeStyles()}`}>
+          <div className={`w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full flex items-center justify-center text-2xl sm:text-3xl mb-2 sm:mb-4 ${getTypeStyles()}`}>
             {getIcon()}
           </div>
 
           <div className="space-y-2">
-            <h2 className="text-2xl font-black uppercase tracking-tighter text-foreground">
+            <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tighter text-foreground">
               {title}
             </h2>
-            <p className="text-foreground/60 font-medium leading-relaxed">
+            <p className="text-sm sm:text-base text-foreground/60 font-medium leading-relaxed">
               {message}
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 pt-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-2 sm:pt-4">
             <button 
               onClick={onClose}
               className="px-6 py-3.5 rounded-full bg-secondary-bg hover:bg-secondary-hover border border-[var(--border-color)] font-black uppercase text-xs tracking-widest transition-all"

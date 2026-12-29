@@ -14,8 +14,8 @@ const ReviewList = ({ reviews }) => {
   return (
     <div className="space-y-6">
       {reviews.map((review) => (
-        <div key={review.id} className="p-6 rounded-3xl bg-secondary-bg border border-[var(--border-color)] transition-all hover:shadow-lg">
-          <div className="flex justify-between items-start mb-4">
+        <div key={review.id} className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-secondary-bg border border-[var(--border-color)] transition-all hover:shadow-lg">
+          <div className="flex flex-wrap justify-between items-start gap-2 mb-3 sm:mb-4">
             <div>
               <h4 className="font-black text-lg">{review.user_name}</h4>
               <div className="mt-1">

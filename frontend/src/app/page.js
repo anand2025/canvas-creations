@@ -35,22 +35,22 @@ export default async function Home() {
       <Hero />
 
       {/* Featured Section */}
-      <section className="py-24 px-6 relative">
+      <section className="py-14 sm:py-20 md:py-24 px-4 sm:px-6 relative overflow-x-clip">
         <div className="container mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 sm:mb-16 gap-4">
             <div>
-              <h2 className="text-vibrant-teal font-black text-sm uppercase tracking-widest mb-2">Editor&apos;s Choice</h2>
-              <h3 className="text-4xl md:text-5xl font-black">FEATURED <span className="text-vibrant-orange italic">PIECES.</span></h3>
+              <h2 className="text-vibrant-teal font-black text-xs sm:text-sm uppercase tracking-widest mb-2">Editor&apos;s Choice</h2>
+              <h3 className="text-3xl sm:text-4xl md:text-5xl font-black">FEATURED <span className="text-vibrant-orange italic">PIECES.</span></h3>
             </div>
-            <a href="/shop" className="group flex items-center gap-2 text-lg font-bold hover:text-vibrant-pink transition-colors">
+            <a href="/shop" className="group flex items-center gap-2 text-base sm:text-lg font-bold hover:text-vibrant-pink transition-colors">
               View All Shop
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 sm:h-6 sm:w-6 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </a>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
             {featuredProducts.length > 0 ? (
               featuredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
@@ -71,10 +71,10 @@ export default async function Home() {
       <NewsletterSection />
 
       {/* Footer */}
-      <footer className="py-12 border-t border-[var(--border-color)] px-6">
-        <div className="container mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-          <p className="text-foreground/50 font-bold">© 2026 CANVAS CREATIONS. ALL RIGHTS RESERVED.</p>
-          <div className="flex gap-8 text-foreground/60 font-black uppercase text-xs tracking-widest">
+      <footer className="py-10 sm:py-12 border-t border-[var(--border-color)] px-4 sm:px-6">
+        <div className="container mx-auto flex flex-col md:flex-row justify-between items-center gap-4 sm:gap-8 text-center md:text-left">
+          <p className="text-foreground/50 font-bold text-xs sm:text-sm">© 2026 CANVAS CREATIONS. ALL RIGHTS RESERVED.</p>
+          <div className="flex gap-6 sm:gap-8 text-foreground/60 font-black uppercase text-xs tracking-widest">
             <a href="#" className="hover:text-vibrant-pink transition-colors">Instagram</a>
             <a href="#" className="hover:text-vibrant-orange transition-colors">Pinterest</a>
           </div>

@@ -43,24 +43,25 @@ const AiAssistant = () => {
     };
 
     return (
-        <div className="fixed bottom-6 right-6 z-[9999] font-sans">
+        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[9999] font-sans">
             {/* Toggle Button */}
             <button 
                 onClick={() => setIsOpen(!isOpen)}
-                className={`w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all duration-500 transform hover:scale-110 active:scale-95 ${isOpen ? 'bg-vibrant-pink rotate-90' : 'bg-vibrant-teal rotate-0'} text-white`}
+                aria-label={isOpen ? "Close art assistant" : "Open art assistant"}
+                className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-2xl flex items-center justify-center transition-all duration-500 transform hover:scale-110 active:scale-95 ${isOpen ? 'bg-vibrant-pink rotate-90' : 'bg-vibrant-teal rotate-0'} text-white`}
             >
                 {isOpen ? (
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 ) : (
                     <div className="relative">
-                        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                        <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
                         <span className="absolute -top-1 -right-1 w-3 h-3 bg-vibrant-pink rounded-full border-2 border-white animate-pulse"></span>
                     </div>
                 )}
             </button>
 
             {/* Chat Window */}
-            <div className={`absolute bottom-20 right-0 w-[350px] md:w-[400px] h-[500px] rounded-3xl overflow-hidden transition-all duration-500 origin-bottom-right transform ${isOpen ? 'scale-100 opacity-100 translate-y-0' : 'scale-75 opacity-0 translate-y-10 pointer-events-none'}`}>
+            <div className={`absolute bottom-16 sm:bottom-20 right-0 w-[calc(100vw-2rem)] max-w-[380px] sm:w-[380px] md:w-[400px] h-[min(500px,calc(100dvh-7rem))] rounded-3xl overflow-hidden transition-all duration-500 origin-bottom-right transform ${isOpen ? 'scale-100 opacity-100 translate-y-0' : 'scale-75 opacity-0 translate-y-10 pointer-events-none'}`}>
                 <div className="h-full flex flex-col backdrop-blur-xl bg-white/80 dark:bg-zinc-900/80 border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.15)]">
                     
                     {/* Header */}

@@ -86,13 +86,16 @@ const SellerDashboard = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div className="bg-card p-6 rounded-2xl border border-[var(--border-color)]">
+        <div className="bg-card p-5 sm:p-6 rounded-2xl border border-[var(--border-color)]">
           <h3 className="text-xl font-bold mb-4">Quick Actions</h3>
-          <div className="grid grid-cols-2 gap-4">
-            <button className="p-4 bg-vibrant-teal/10 hover:bg-vibrant-teal/20 text-vibrant-teal rounded-xl text-center transition-colors">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <Link
+              href="/seller/products/add"
+              className="p-4 bg-vibrant-teal/10 hover:bg-vibrant-teal/20 text-vibrant-teal rounded-xl text-center transition-colors block"
+            >
               <span className="block text-lg font-bold">Add Product</span>
               <span className="text-sm opacity-70">List a new painting</span>
-            </button>
+            </Link>
             <Link 
               href="/seller/orders"
               className="p-4 bg-vibrant-blue/10 hover:bg-vibrant-blue/20 text-vibrant-blue rounded-xl text-center transition-colors block"

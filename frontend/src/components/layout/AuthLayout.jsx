@@ -39,10 +39,10 @@ const AuthLayout = ({ children, title, subtitle, image }) => {
             </div>
 
             {/* Right: Form Side */}
-            <div className="flex items-center justify-center p-8 md:p-16 lg:p-24 relative overflow-hidden">
+            <div className="flex flex-col items-center justify-center p-6 sm:p-8 md:p-16 lg:p-24 relative overflow-hidden">
                 {/* Mobile logo */}
-                <div className="lg:hidden absolute top-8 left-8">
-                    <Link href="/" className="text-2xl font-black tracking-tighter text-vibrant-pink">
+                <div className="lg:hidden mb-8 self-start w-full max-w-md mx-auto">
+                    <Link href="/" className="text-xl sm:text-2xl font-black tracking-tighter text-vibrant-pink">
                         CANVAS<span className="text-vibrant-teal">CREATIONS</span>
                     </Link>
                 </div>

@@ -71,11 +71,11 @@ const ResetPasswordContent = () => {
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
-      <div className="max-w-md w-full space-y-8 bg-card p-8 rounded-3xl shadow-2xl border border-[var(--border-color)] relative overflow-hidden">
+      <div className="max-w-md w-full space-y-6 sm:space-y-8 bg-card p-6 sm:p-8 rounded-3xl shadow-2xl border border-[var(--border-color)] relative overflow-hidden">
         <div className="absolute top-0 left-0 w-32 h-32 bg-gradient-to-br from-vibrant-teal/20 to-vibrant-blue/20 rounded-full -ml-16 -mt-16 blur-3xl"></div>
         
         <div className="relative z-10 text-center">
-          <h2 className="text-4xl font-black text-foreground tracking-tight">Set New Password</h2>
+          <h2 className="text-3xl sm:text-4xl font-black text-foreground tracking-tight">Set New Password</h2>
           <p className="mt-3 text-foreground/60 text-sm">
             Choose a new secure password for your account.
           </p>

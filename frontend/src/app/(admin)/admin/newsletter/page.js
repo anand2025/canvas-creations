@@ -45,8 +45,8 @@ const NewsletterAdminPage = () => {
                 <p className="text-foreground/50 font-medium">Compose and send updates to all your subscribers at once.</p>
             </div>
 
-            <div className="bg-card rounded-[32px] p-8 md:p-12 shadow-xl border border-[var(--border-color)] transition-colors duration-500">
-                <form onSubmit={handleSendNewsletter} className="space-y-8">
+            <div className="bg-card rounded-3xl sm:rounded-[32px] p-5 sm:p-8 md:p-12 shadow-xl border border-[var(--border-color)] transition-colors duration-500">
+                <form onSubmit={handleSendNewsletter} className="space-y-6 sm:space-y-8">
                     {/* Subject Line */}
                     <div className="space-y-3">
                         <label className="text-sm font-black uppercase tracking-widest text-vibrant-teal ml-1">
@@ -85,7 +85,7 @@ const NewsletterAdminPage = () => {
                         <button
                             type="submit"
                             disabled={isSending}
-                            className={`px-10 py-5 rounded-2xl bg-vibrant-gradient text-white font-black text-lg hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg hover:shadow-vibrant-pink/25 flex items-center gap-3 ${isSending ? 'opacity-70 cursor-not-allowed' : ''}`}
+                            className={`w-full sm:w-auto justify-center px-6 sm:px-10 py-4 sm:py-5 rounded-2xl bg-vibrant-gradient text-white font-black text-base sm:text-lg hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg hover:shadow-vibrant-pink/25 flex items-center gap-3 ${isSending ? 'opacity-70 cursor-not-allowed' : ''}`}
                         >
                             {isSending ? (
                                 <>
@@ -160,6 +160,12 @@ const NewsletterAdminPage = () => {
                         padding: 40px;
                         height: 500px;
                         overflow-y: auto;
+                    }
+                    @media (max-width: 640px) {
+                        .email-preview-container {
+                            padding: 16px;
+                            height: 320px;
+                        }
                     }
                     .email-preview-container * {
                         max-width: 100%;

@@ -74,9 +74,9 @@ const Navbar = () => {
     }, [isSearchExpanded]);
 
     return (
-        <nav className="sticky top-0 z-50 w-full glass-vibrant border-b border-[var(--border-color)] px-6 py-4 transition-all duration-300">
-            <div className="container mx-auto flex items-center justify-between">
-                <Link href="/" className="text-2xl font-black tracking-tighter text-vibrant-pink hover:scale-105 transition-transform">
+        <nav className="sticky top-0 z-50 w-full glass-vibrant !bg-background/85 border-b border-[var(--border-color)] px-3 sm:px-6 py-3 sm:py-4 transition-all duration-300">
+            <div className="container mx-auto flex items-center justify-between gap-2">
+                <Link href="/" className="text-lg sm:text-2xl font-black tracking-tighter text-vibrant-pink hover:scale-105 transition-transform whitespace-nowrap shrink-0">
                     CANVAS<span className="text-vibrant-teal">CREATIONS</span>
                 </Link>
                 
@@ -111,45 +111,62 @@ const Navbar = () => {
                     )}
                 </div>
 
-                <div className="flex items-center space-x-2 md:space-x-4">
+                <div className="flex items-center gap-0.5 sm:gap-2 md:gap-4 shrink-0">
                     {/* Search Bar - Authenticated Users Only */}
                     {user && (
-                        <div className={`relative flex items-center transition-all duration-500 overflow-hidden ${isSearchExpanded ? 'w-48 md:w-64' : 'w-10'}`}>
-                            <button 
+                        <>
+                            {/* Mobile Search Toggle */}
+                            <button
                                 onClick={() => setIsSearchExpanded(!isSearchExpanded)}
-                                className={`p-2 rounded-full transition-all group ${isSearchExpanded ? 'text-vibrant-teal' : 'hover:bg-vibrant-teal/10 text-foreground hover:text-vibrant-teal'}`}
+                                className={`md:hidden p-1.5 sm:p-2 rounded-full transition-all ${isSearchExpanded ? 'text-vibrant-teal bg-vibrant-teal/10' : 'hover:bg-vibrant-teal/10 text-foreground hover:text-vibrant-teal'}`}
                                 title="Search"
+                                aria-label="Toggle search"
                             >
-                                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                 </svg>
                             </button>
-                            <input 
-                                ref={searchInputRef}
-                                type="text"
-                                value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
-                                placeholder="Search..."
-                                className={`bg-transparent outline-none text-sm font-bold transition-all duration-500 ${isSearchExpanded ? 'w-full ml-2 opacity-100' : 'w-0 opacity-0'}`}
-                            />
-                            {isSearchExpanded && searchQuery && (
+
+                            {/* Desktop Inline Search */}
+                            <div className={`hidden md:flex relative items-center transition-all duration-500 overflow-hidden ${isSearchExpanded ? 'w-64' : 'w-10'}`}>
                                 <button 
-                                    onClick={() => setSearchQuery("")}
-                                    className="absolute right-0 p-1 hover:bg-foreground/5 rounded-full transition-colors"
+                                    onClick={() => setIsSearchExpanded(!isSearchExpanded)}
+                                    className={`p-2 rounded-full transition-all group shrink-0 ${isSearchExpanded ? 'text-vibrant-teal' : 'hover:bg-vibrant-teal/10 text-foreground hover:text-vibrant-teal'}`}
+                                    title="Search"
+                                    aria-label="Toggle search"
                                 >
-                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-foreground/40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                     </svg>
                                 </button>
-                            )}
-                        </div>
+                                <input 
+                                    ref={searchInputRef}
+                                    type="text"
+                                    value={searchQuery}
+                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                    placeholder="Search..."
+                                    className={`bg-transparent outline-none text-sm font-bold transition-all duration-500 ${isSearchExpanded ? 'w-full ml-2 pr-6 opacity-100' : 'w-0 opacity-0'}`}
+                                />
+                                {isSearchExpanded && searchQuery && (
+                                    <button 
+                                        onClick={() => setSearchQuery("")}
+                                        className="absolute right-0 p-1 hover:bg-foreground/5 rounded-full transition-colors"
+                                        aria-label="Clear search"
+                                    >
+                                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-foreground/40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                        </svg>
+                                    </button>
+                                )}
+                            </div>
+                        </>
                     )}
 
                     <ThemeToggle />
-                    <Link href="/cart" className="relative group p-2 rounded-full hover:bg-vibrant-teal/10 transition-all">
+                    <Link href="/cart" className="relative group p-1.5 sm:p-2 rounded-full hover:bg-vibrant-teal/10 transition-all" aria-label="Cart">
                         <svg 
                             xmlns="http://www.w3.org/2000/svg" 
-                            className={`h-6 w-6 transition-colors ${isActive('/cart') ? 'text-vibrant-teal' : 'text-foreground group-hover:text-vibrant-teal'}`} 
+                            className={`h-5 w-5 sm:h-6 sm:w-6 transition-colors ${isActive('/cart') ? 'text-vibrant-teal' : 'text-foreground group-hover:text-vibrant-teal'}`} 
                             fill={isActive('/cart') ? 'currentColor' : 'none'} 
                             viewBox="0 0 24 24" 
                             stroke="currentColor"
@@ -157,17 +174,18 @@ const Navbar = () => {
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                         </svg>
                         {itemCount > 0 && (
-                            <span className="absolute top-0 right-0 flex h-5 w-5 items-center justify-center rounded-full bg-vibrant-pink text-[10px] font-black text-white animate-in zoom-in">
+                            <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 sm:h-5 sm:w-5 items-center justify-center rounded-full bg-vibrant-pink text-[9px] sm:text-[10px] font-black text-white animate-in zoom-in">
                                 {itemCount}
                             </span>
                         )}
                     </Link>
                     {user ? (
-                        <div className="flex items-center space-x-1 md:space-x-4">
+                        <div className="flex items-center gap-0.5 sm:gap-2 md:gap-4">
                             <Link 
                                 href="/wishlist" 
-                                className={`p-2 rounded-full transition-all group ${isActive('/wishlist') ? 'text-red-500' : 'hover:bg-red-500/10 text-red-500'}`} 
+                                className={`hidden sm:inline-flex p-2 rounded-full transition-all group ${isActive('/wishlist') ? 'text-red-500' : 'hover:bg-red-500/10 text-red-500'}`} 
                                 title="Wishlist"
+                                aria-label="Wishlist"
                             >
                                 <svg 
                                     xmlns="http://www.w3.org/2000/svg" 
@@ -181,12 +199,13 @@ const Navbar = () => {
                             </Link>
                             <Link 
                                 href="/profile" 
-                                className={`p-2 rounded-full transition-all group ${isActive('/profile') ? 'text-vibrant-teal' : 'hover:bg-vibrant-teal/10 text-vibrant-teal'}`} 
+                                className={`p-1.5 sm:p-2 rounded-full transition-all group ${isActive('/profile') ? 'text-vibrant-teal' : 'hover:bg-vibrant-teal/10 text-vibrant-teal'}`} 
                                 title="Profile"
+                                aria-label="Profile"
                             >
                                 <svg 
                                     xmlns="http://www.w3.org/2000/svg" 
-                                    className="h-6 w-6 group-hover:scale-110 transition-transform" 
+                                    className="h-5 w-5 sm:h-6 sm:w-6 group-hover:scale-110 transition-transform" 
                                     fill={isActive('/profile') ? 'currentColor' : 'none'} 
                                     viewBox="0 0 24 24" 
                                     stroke="currentColor"
@@ -202,40 +221,137 @@ const Navbar = () => {
                             >
                                 Logout
                             </button>
-
-                            {/* Mobile Menu Trigger (3 Dots) */}
-                            <div className="md:hidden relative">
-                                <button 
-                                    onClick={() => setIsMenuOpen(!isMenuOpen)}
-                                    className="p-2 rounded-full hover:bg-foreground/10 transition-all text-foreground"
-                                >
-                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
-                                    </svg>
-                                </button>
-
-                                {isMenuOpen && (
-                                    <div className="absolute right-0 mt-2 w-48 glass-vibrant border border-[var(--border-color)] rounded-2xl shadow-xl py-2 z-[60] animate-in fade-in slide-in-from-top-2">
-                                        <button
-                                            onClick={() => {
-                                                logout();
-                                                setIsMenuOpen(false);
-                                            }}
-                                            className="w-full text-left px-4 py-2 text-vibrant-pink font-bold hover:bg-vibrant-pink/10 transition-colors"
-                                        >
-                                            Logout
-                                        </button>
-                                    </div>
-                                )}
-                            </div>
                         </div>
                     ) : (
-                        <Link href="/login" className="px-6 py-2 rounded-full bg-vibrant-orange text-white font-bold hover:shadow-[0_0_20px_rgba(255,95,0,0.5)] transition-all">
+                        <Link href="/login" className="hidden md:inline-block px-6 py-2 rounded-full bg-vibrant-orange text-white font-bold hover:shadow-[0_0_20px_rgba(255,95,0,0.5)] transition-all">
                             Login
                         </Link>
                     )}
+
+                    {/* Mobile Hamburger Menu Button */}
+                    <button
+                        onClick={() => setIsMenuOpen(!isMenuOpen)}
+                        className="md:hidden p-1.5 sm:p-2 rounded-full hover:bg-foreground/10 transition-all text-foreground"
+                        aria-label="Toggle menu"
+                        aria-expanded={isMenuOpen}
+                    >
+                        {isMenuOpen ? (
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        ) : (
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        )}
+                    </button>
                 </div>
             </div>
+
+            {/* Mobile Expanded Search Bar */}
+            {user && isSearchExpanded && (
+                <div className="md:hidden mt-3 pt-3 border-t border-[var(--border-color)]">
+                    <div className="relative flex items-center bg-secondary-bg rounded-full px-4 py-2 border border-[var(--border-color)]">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-vibrant-teal shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input
+                            type="text"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            placeholder="Search paintings & crafts..."
+                            className="w-full bg-transparent outline-none text-sm font-semibold ml-2 pr-6 text-foreground placeholder:text-foreground/40"
+                            autoFocus
+                        />
+                        {searchQuery && (
+                            <button
+                                onClick={() => setSearchQuery("")}
+                                className="absolute right-3 p-1 hover:bg-foreground/5 rounded-full transition-colors"
+                                aria-label="Clear search"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-foreground/40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        )}
+                    </div>
+                </div>
+            )}
+
+            {/* Mobile Navigation Drawer */}
+            {isMenuOpen && (
+                <div className="md:hidden mt-3 pt-3 border-t border-[var(--border-color)] flex flex-col gap-1 animate-in fade-in slide-in-from-top-2">
+                    <Link
+                        href="/shop"
+                        onClick={() => setIsMenuOpen(false)}
+                        className={`px-4 py-2.5 rounded-xl font-bold transition-colors ${isActive('/shop') ? 'bg-vibrant-orange/10 text-vibrant-orange' : 'hover:bg-foreground/5'}`}
+                    >
+                        Shop
+                    </Link>
+                    <Link
+                        href="/about"
+                        onClick={() => setIsMenuOpen(false)}
+                        className={`px-4 py-2.5 rounded-xl font-bold transition-colors ${isActive('/about') ? 'bg-vibrant-purple/10 text-vibrant-purple' : 'hover:bg-foreground/5'}`}
+                    >
+                        Our story
+                    </Link>
+                    <Link
+                        href="/contact"
+                        onClick={() => setIsMenuOpen(false)}
+                        className={`px-4 py-2.5 rounded-xl font-bold transition-colors ${isActive('/contact') ? 'bg-vibrant-pink/10 text-vibrant-pink' : 'hover:bg-foreground/5'}`}
+                    >
+                        Contact
+                    </Link>
+                    {user && (
+                        <Link
+                            href="/wishlist"
+                            onClick={() => setIsMenuOpen(false)}
+                            className={`sm:hidden px-4 py-2.5 rounded-xl font-bold transition-colors ${isActive('/wishlist') ? 'bg-red-500/10 text-red-500' : 'hover:bg-foreground/5'}`}
+                        >
+                            Wishlist
+                        </Link>
+                    )}
+                    {user?.role === 'admin' && (
+                        <Link
+                            href="/admin"
+                            onClick={() => setIsMenuOpen(false)}
+                            className="px-4 py-2.5 rounded-xl text-vibrant-teal font-bold hover:bg-vibrant-teal/10 transition-colors"
+                        >
+                            Admin Panel
+                        </Link>
+                    )}
+                    {user?.role === 'seller' && (
+                        <Link
+                            href="/seller"
+                            onClick={() => setIsMenuOpen(false)}
+                            className="px-4 py-2.5 rounded-xl text-vibrant-teal font-bold hover:bg-vibrant-teal/10 transition-colors"
+                        >
+                            Seller Panel
+                        </Link>
+                    )}
+                    <div className="pt-2 mt-1 border-t border-[var(--border-color)]">
+                        {user ? (
+                            <button
+                                onClick={() => {
+                                    logout();
+                                    setIsMenuOpen(false);
+                                }}
+                                className="w-full py-2.5 rounded-full bg-vibrant-pink text-white font-bold text-center transition-all"
+                            >
+                                Logout
+                            </button>
+                        ) : (
+                            <Link
+                                href="/login"
+                                onClick={() => setIsMenuOpen(false)}
+                                className="block w-full py-2.5 rounded-full bg-vibrant-orange text-white font-bold text-center transition-all"
+                            >
+                                Login
+                            </Link>
+                        )}
+                    </div>
+                </div>
+            )}
         </nav>
 
     );

@@ -9,6 +9,7 @@ const AdminLayout = ({ children }) => {
   const router = useRouter();
   const { logout } = useAuth();
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -63,30 +64,39 @@ const AdminLayout = ({ children }) => {
   ];
 
   return (
-    <div className="flex h-screen bg-background font-sans text-foreground transition-colors duration-500">
+    <div className="flex min-h-[calc(100vh-4.5rem)] bg-background font-sans text-foreground transition-colors duration-500">
       {/* Sidebar */}
       <aside 
         className={`${
-          isSidebarOpen ? 'w-64' : 'w-20'
-        } bg-card shadow-xl transition-all duration-300 ease-in-out z-20 flex flex-col fixed h-full md:relative border-r border-[var(--border-color)]`}
+          isSidebarOpen ? 'md:w-64' : 'md:w-20'
+        } w-64 bg-card shadow-xl transition-all duration-300 ease-in-out z-40 flex flex-col fixed inset-y-0 left-0 md:sticky md:top-[4.5rem] md:h-[calc(100vh-4.5rem)] border-r border-[var(--border-color)] ${
+          isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
+        }`}
       >
         <div className="h-16 flex items-center justify-between px-4 border-b border-[var(--border-color)]">
-          {isSidebarOpen ? (
-            <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-vibrant-pink to-vibrant-orange truncate">
-              ADMIN PANEL
-            </span>
-          ) : (
-            <span className="text-xl font-bold text-vibrant-pink mx-auto">AP</span>
+          <span className={`text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-vibrant-pink to-vibrant-orange truncate ${!isSidebarOpen ? 'md:hidden' : ''}`}>
+            ADMIN PANEL
+          </span>
+          {!isSidebarOpen && (
+            <span className="hidden md:block text-xl font-bold text-vibrant-pink mx-auto">AP</span>
           )}
           <button 
             onClick={toggleSidebar} 
             className="p-1 rounded-md text-foreground/50 hover:bg-secondary-hover hidden md:block"
+            aria-label="Toggle sidebar"
           >
             {isSidebarOpen ? (
                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path></svg>
             ) : (
                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path></svg>
             )}
+          </button>
+          <button
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="p-1.5 rounded-md text-foreground/50 hover:bg-secondary-hover md:hidden"
+            aria-label="Close sidebar"
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
           </button>
         </div>
 
@@ -98,16 +108,17 @@ const AdminLayout = ({ children }) => {
                 <li key={item.name}>
                   <Link 
                     href={item.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
                     className={`flex items-center px-4 py-3 rounded-lg transition-colors ${
                       isActive 
                         ? 'bg-vibrant-teal/10 text-vibrant-teal border-r-4 border-vibrant-teal' 
                         : 'text-foreground/60 hover:bg-secondary-hover hover:text-foreground'
                     }`}
                   >
-                    <span className={`${isActive ? 'text-vibrant-teal' : 'text-foreground/40'}`}>
+                    <span className={`${isActive ? 'text-vibrant-teal' : 'text-foreground/40'} shrink-0`}>
                       {item.icon}
                     </span>
-                    {isSidebarOpen && <span className="ml-3 font-medium">{item.name}</span>}
+                    <span className={`ml-3 font-medium ${!isSidebarOpen ? 'md:hidden' : ''}`}>{item.name}</span>
                   </Link>
                 </li>
                );
@@ -118,36 +129,40 @@ const AdminLayout = ({ children }) => {
         <div className="p-4 border-t border-[var(--border-color)]">
           <button 
             onClick={handleLogout}
-            className={`flex items-center w-full px-4 py-2 text-foreground/60 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 rounded-lg transition-colors`}
+            className="flex items-center w-full px-4 py-2 text-foreground/60 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 rounded-lg transition-colors"
           >
-             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
-            {isSidebarOpen && <span className="ml-3 font-medium">Logout</span>}
+             <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+            <span className={`ml-3 font-medium ${!isSidebarOpen ? 'md:hidden' : ''}`}>Logout</span>
           </button>
         </div>
       </aside>
       
       {/* Main Content */}
-      <div className="flex-1 flex flex-col min-h-screen overflow-hidden">
+      <div className="flex-1 min-w-0 flex flex-col">
         {/* Mobile Header */}
-        <header className="h-16 bg-card shadow-sm border-b border-[var(--border-color)] flex items-center justify-between px-4 md:hidden">
-           <span className="text-lg font-bold bg-clip-text text-transparent bg-gradient-to-r from-vibrant-pink to-vibrant-orange">
+        <header className="h-14 bg-card shadow-sm border-b border-[var(--border-color)] flex items-center justify-between px-4 md:hidden">
+           <span className="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-vibrant-pink to-vibrant-orange">
               CANVAS ADMIN
            </span>
-           <button onClick={toggleSidebar} className="text-gray-500">
+           <button
+             onClick={() => setIsMobileMenuOpen(true)}
+             className="p-1.5 rounded-lg text-foreground/70 hover:bg-secondary-hover"
+             aria-label="Open sidebar"
+           >
              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
            </button>
         </header>
 
-        <main className="flex-1 overflow-x-hidden overflow-y-auto bg-background p-6 transition-colors duration-500">
+        <main className="flex-1 min-w-0 overflow-x-hidden bg-background p-4 sm:p-6 transition-colors duration-500">
           {children}
         </main>
       </div>
 
       {/* Overlay for mobile sidebar */}
-      {isSidebarOpen && (
+      {isMobileMenuOpen && (
         <div 
-          className="fixed inset-0 bg-black/50 z-10 md:hidden"
-          onClick={() => setIsSidebarOpen(false)}
+          className="fixed inset-0 bg-black/50 z-30 md:hidden"
+          onClick={() => setIsMobileMenuOpen(false)}
         ></div>
       )}
     </div>

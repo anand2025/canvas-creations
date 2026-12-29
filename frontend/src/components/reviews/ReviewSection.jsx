@@ -55,11 +55,11 @@ const ReviewSection = ({ paintingId }) => {
   };
 
   return (
-    <div className="mt-20 border-t border-[var(--border-color)] pt-20">
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 md:gap-20">
+    <div className="mt-12 sm:mt-20 border-t border-[var(--border-color)] pt-12 sm:pt-20">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-20">
         <div className="lg:col-span-1">
-          <div className="sticky top-10">
-            <h2 className="text-3xl font-black mb-8 uppercase tracking-tighter">Customer Reviews</h2>
+          <div className="lg:sticky lg:top-24">
+            <h2 className="text-2xl sm:text-3xl font-black mb-6 sm:mb-8 uppercase tracking-tighter">Customer Reviews</h2>
             {user ? (
               checkingEligibility ? (
                 <div className="p-8 text-center animate-pulse bg-secondary-bg rounded-3xl border border-[var(--border-color)]">

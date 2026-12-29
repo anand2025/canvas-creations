@@ -20,37 +20,37 @@ const OrderManagementTable = ({
         <table className="w-full text-left">
           <thead className="bg-secondary-bg border-b border-[var(--border-color)]">
             <tr>
-              <th className="px-6 py-4 text-sm font-bold text-foreground/50 uppercase tracking-wider">Order ID</th>
-              {showCustomer && <th className="px-6 py-4 text-sm font-bold text-foreground/50 uppercase tracking-wider">Customer</th>}
-              <th className="px-6 py-4 text-sm font-bold text-foreground/50 uppercase tracking-wider">Date</th>
-              <th className="px-6 py-4 text-sm font-bold text-foreground/50 uppercase tracking-wider">Total</th>
-              <th className="px-6 py-4 text-sm font-bold text-foreground/50 uppercase tracking-wider">Status</th>
-              <th className="px-6 py-4 text-sm font-bold text-foreground/50 uppercase tracking-wider">Items</th>
+              <th className="px-4 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-bold text-foreground/50 uppercase tracking-wider whitespace-nowrap">Order ID</th>
+              {showCustomer && <th className="px-4 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-bold text-foreground/50 uppercase tracking-wider whitespace-nowrap">Customer</th>}
+              <th className="px-4 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-bold text-foreground/50 uppercase tracking-wider whitespace-nowrap">Date</th>
+              <th className="px-4 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-bold text-foreground/50 uppercase tracking-wider whitespace-nowrap">Total</th>
+              <th className="px-4 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-bold text-foreground/50 uppercase tracking-wider whitespace-nowrap">Status</th>
+              <th className="px-4 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-bold text-foreground/50 uppercase tracking-wider whitespace-nowrap">Items</th>
             </tr>
           </thead>
           <tbody className="divide-y border-[var(--border-color)]">
             {orders.map((order) => (
               <tr key={order.id} className="hover:bg-secondary-hover transition-colors">
-                <td className="px-6 py-4 whitespace-nowrap">
+                <td className="px-4 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
                   <button 
                     onClick={() => onViewDetails(order)}
-                    className="text-sm font-mono text-foreground/40 hover:text-vibrant-teal hover:font-bold transition-all underline decoration-dotted underline-offset-4"
+                    className="text-xs sm:text-sm font-mono text-foreground/40 hover:text-vibrant-teal hover:font-bold transition-all underline decoration-dotted underline-offset-4"
                   >
                     #{order.id.substring(0, 8).toUpperCase()}
                   </button>
                 </td>
                 {showCustomer && (
-                  <td className="px-6 py-4 text-base font-bold text-foreground">
+                  <td className="px-4 sm:px-6 py-3 sm:py-4 text-sm sm:text-base font-bold text-foreground whitespace-nowrap">
                     {order.customer_name || "Guest"}
                   </td>
                 )}
-                <td className="px-6 py-4 text-base text-foreground/60">
+                <td className="px-4 sm:px-6 py-3 sm:py-4 text-sm sm:text-base text-foreground/60 whitespace-nowrap">
                   {order.created_at ? new Date(order.created_at).toLocaleDateString() : 'N/A'}
                 </td>
-                <td className="px-6 py-4 text-base font-black text-foreground">
+                <td className="px-4 sm:px-6 py-3 sm:py-4 text-sm sm:text-base font-black text-foreground whitespace-nowrap">
                   ₹{(order.grand_total || order.total_price || 0).toLocaleString()}
                 </td>
-                <td className="px-6 py-4">
+                <td className="px-4 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
                   {showActions ? (
                     <select 
                       value={order.status}
@@ -69,7 +69,7 @@ const OrderManagementTable = ({
                     </span>
                   )}
                 </td>
-                <td className="px-6 py-4 text-base text-foreground/60">
+                <td className="px-4 sm:px-6 py-3 sm:py-4 text-sm sm:text-base text-foreground/60 whitespace-nowrap">
                   {order.items?.length || 0} items
                 </td>
               </tr>

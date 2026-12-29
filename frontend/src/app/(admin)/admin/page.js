@@ -112,13 +112,13 @@ export default function AdminDashboard() {
 
 function StatCard({ title, value, icon, color }) {
   return (
-    <div className="bg-card rounded-2xl p-6 shadow-sm border border-[var(--border-color)] flex items-center transition-transform hover:-translate-y-1">
-      <div className={`w-14 h-14 rounded-xl flex items-center justify-center ${color} mr-4`}>
+    <div className="bg-card rounded-2xl p-4 sm:p-6 shadow-sm border border-[var(--border-color)] flex items-center transition-transform hover:-translate-y-1 min-w-0">
+      <div className={`w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-xl flex items-center justify-center ${color} mr-3 sm:mr-4`}>
         {icon}
       </div>
-      <div>
-        <p className="text-foreground/50 text-sm font-bold uppercase tracking-wider">{title}</p>
-        <p className="text-2xl font-black text-foreground">{value}</p>
+      <div className="min-w-0 flex-1">
+        <p className="text-foreground/50 text-xs sm:text-sm font-bold uppercase tracking-wider truncate">{title}</p>
+        <p className="text-xl sm:text-2xl font-black text-foreground truncate">{value}</p>
       </div>
     </div>
   );

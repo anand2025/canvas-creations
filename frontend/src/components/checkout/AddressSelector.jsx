@@ -43,9 +43,9 @@ export default function AddressSelector({ onAddressSelect, selectedAddressId }) 
                     <div
                         key={address.id}
                         onClick={() => onAddressSelect(address)}
-                        className={`p-6 rounded-3xl border-2 cursor-pointer transition-all relative overflow-hidden group ${
+                        className={`p-4 sm:p-6 rounded-2xl sm:rounded-3xl border-2 cursor-pointer transition-all relative overflow-hidden group ${
                             selectedAddressId === address.id
-                                ? 'border-vibrant-pink bg-vibrant-pink/5 scale-[1.02] shadow-lg'
+                                ? 'border-vibrant-pink bg-vibrant-pink/5 scale-[1.01] sm:scale-[1.02] shadow-lg'
                                 : 'border-zinc-200 dark:border-zinc-800 bg-secondary-bg hover:border-vibrant-pink/50'
                         }`}
                     >
@@ -81,9 +81,9 @@ export default function AddressSelector({ onAddressSelect, selectedAddressId }) 
 
                 <div
                     onClick={() => onAddressSelect(null)}
-                    className={`p-6 rounded-3xl border-2 border-dashed bg-secondary-bg cursor-pointer transition-all flex flex-col items-center justify-center min-h-[160px] group ${
+                    className={`p-4 sm:p-6 rounded-2xl sm:rounded-3xl border-2 border-dashed bg-secondary-bg cursor-pointer transition-all flex flex-col items-center justify-center min-h-[120px] sm:min-h-[160px] group ${
                         selectedAddressId === null
-                            ? 'border-vibrant-teal bg-vibrant-teal/5 scale-[1.02]'
+                            ? 'border-vibrant-teal bg-vibrant-teal/5 scale-[1.01] sm:scale-[1.02]'
                             : 'border-zinc-300 dark:border-zinc-700 hover:border-vibrant-teal/50'
                     }`}
                 >

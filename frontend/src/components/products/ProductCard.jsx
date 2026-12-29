@@ -56,7 +56,7 @@ const ProductCard = ({ product }) => {
                         <button 
                             onClick={handleAction}
                             disabled={cartLoading || product.stock === 0}
-                            className={`w-full py-3 rounded-2xl font-bold transition-all transform active:scale-95 flex items-center justify-center gap-2 mt-auto ${cartLoading ? 'opacity-70 cursor-not-allowed' : ''}`}
+                            className={`w-full py-2.5 sm:py-3 rounded-2xl font-bold text-sm sm:text-base transition-all transform active:scale-95 flex items-center justify-center gap-2 mt-auto ${cartLoading ? 'opacity-70 cursor-not-allowed' : ''}`}
                             style={{ 
                                 background: product.stock === 0 
                                     ? '#71717a' 
@@ -96,11 +96,12 @@ const ProductCard = ({ product }) => {
             </Link>
 
             {/* Floating Wishlist Button */}
-            <div className="absolute top-4 right-4 z-10">
+            <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10">
                 <button 
                     onClick={handleWishlistToggle}
                     disabled={wishlistLoading}
-                    className={`p-2.5 rounded-full glass-vibrant transition-all ${isWishlisted ? 'bg-white text-red-500' : 'bg-white/10 text-white hover:bg-red-500 hover:text-white'}`}
+                    aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+                    className={`p-2 sm:p-2.5 rounded-full glass-vibrant transition-all ${isWishlisted ? 'bg-white text-red-500' : 'bg-white/10 text-white hover:bg-red-500 hover:text-white'}`}
                     style={{ 
                         boxShadow: isWishlisted ? '0 0 20px rgba(239, 68, 68, 0.5)' : 'none',
                     }}
