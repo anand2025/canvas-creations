@@ -131,15 +131,17 @@ const NewsletterAdminPage = () => {
                         </span>
                     </div>
 
-                    {/* Rendered HTML Body */}
-                    <div className="p-8 md:p-12 h-[500px] overflow-y-auto bg-white dark:bg-white text-gray-900 email-preview-container">
+                    {/* Rendered HTML Body (sandboxed iframe prevents script execution / XSS) */}
+                    <div className="bg-white text-gray-900 email-preview-container !p-0 overflow-hidden">
                         {body ? (
-                            <div 
-                                className="prose prose-pink max-w-none"
-                                dangerouslySetInnerHTML={{ __html: body }} 
+                            <iframe
+                                title="Newsletter HTML Preview"
+                                sandbox=""
+                                srcDoc={`<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{font-family:Arial,sans-serif;color:#1a1a1a;padding:24px;margin:0;word-wrap:break-word;}img{max-width:100%;height:auto;}a{color:#FF007F;}</style></head><body>${body}</body></html>`}
+                                className="w-full h-full border-0 bg-white"
                             />
                         ) : (
-                            <div className="h-full flex flex-col items-center justify-center text-gray-300 gap-4">
+                            <div className="h-full flex flex-col items-center justify-center text-gray-300 gap-4 p-8">
                                 <svg className="w-16 h-16 opacity-20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
                                 </svg>

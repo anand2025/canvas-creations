@@ -41,7 +41,9 @@ export default function CheckoutPage() {
         document.body.appendChild(script);
 
         return () => {
-            document.body.removeChild(script);
+            if (script.parentNode) {
+                script.parentNode.removeChild(script);
+            }
         }
     }, []);
 
@@ -220,18 +222,25 @@ export default function CheckoutPage() {
                             }
                         },
                         prefill: {
-                            name: user.name,
+                            name: shippingAddress.full_name || user.name || '',
                             email: user.email,
-                            contact: formData.phone
+                            contact: shippingAddress.phone || formData.phone || ''
                         },
                         theme: {
                             color: "#FF007F" // Vibrant Pink
                         },
                         modal: {
-                            ondismiss: function() {
+                            ondismiss: async function() {
+                                try {
+                                    // Release reserved stock if payment was cancelled before completion
+                                    await apiRequest(`/orders/${order_id}/cancel`, { method: 'PUT' });
+                                } catch (cancelErr) {
+                                    console.warn("Could not auto-cancel unpaid order:", cancelErr);
+                                }
+                                refreshCart();
                                 setIsSubmitting(false);
                                 toast.dismiss();
-                                toast.error("Payment cancelled");
+                                toast.error("Payment cancelled. Order was not completed.");
                             }
                         }
                     };

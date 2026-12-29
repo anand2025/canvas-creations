@@ -82,16 +82,34 @@ async def create_order_from_cart_logic(user_id: str, checkout_request: Dict[str,
             "updated_at": datetime.utcnow()
         }
         
+        # Atomically decrement stock for each item (prevents race-condition overselling)
+        decremented_items = []
+        for item in order_items:
+            updated_painting = await db["paintings"].find_one_and_update(
+                {"_id": ObjectId(item["painting_id"]), "stock": {"$gte": item["quantity"]}},
+                {"$inc": {"stock": -item["quantity"]}}
+            )
+            if not updated_painting:
+                # Rollback any items already decremented in this checkout
+                for prev in decremented_items:
+                    await db["paintings"].update_one(
+                        {"_id": ObjectId(prev["painting_id"])},
+                        {"$inc": {"stock": prev["quantity"]}}
+                    )
+                raise HTTPException(
+                    status_code=400,
+                    detail="Insufficient stock for one or more items. Please update your cart."
+                )
+            decremented_items.append(item)
+            # Preserve seller_id on order item for seller dashboard/stats
+            if updated_painting.get("seller_id"):
+                item["seller_id"] = updated_painting["seller_id"]
+
+        order_doc["items"] = order_items
+        
         # Insert order
         result = await db["orders"].insert_one(order_doc)
         order_id = str(result.inserted_id)
-        
-        # Decrement stock for each item
-        for item in order_items:
-            await db["paintings"].update_one(
-                {"_id": ObjectId(item["painting_id"])},
-                {"$inc": {"stock": -item["quantity"]}}
-            )
         
         # Clear user's cart after successful order
         await db["cart"].update_one(
@@ -153,6 +171,8 @@ async def get_order_by_id_logic(order_id: str, user_id: str):
         HTTPException: If order not found or unauthorized
     """
     try:
+        if not ObjectId.is_valid(order_id):
+            raise HTTPException(status_code=400, detail="Invalid order ID")
         order = await db["orders"].find_one({"_id": ObjectId(order_id)})
         
         if not order:
@@ -165,8 +185,8 @@ async def get_order_by_id_logic(order_id: str, user_id: str):
         return serialize_doc(order)
     except HTTPException:
         raise
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Failed to fetch order: {str(e)}")
+    except Exception:
+        raise HTTPException(status_code=500, detail="Failed to fetch order")
 async def cancel_user_order_logic(order_id: str, user_id: str):
     """
     Cancel a user's order and restore stock
@@ -182,6 +202,8 @@ async def cancel_user_order_logic(order_id: str, user_id: str):
         HTTPException: If order not found, unauthorized, or not in pending status
     """
     try:
+        if not ObjectId.is_valid(order_id):
+            raise HTTPException(status_code=400, detail="Invalid order ID")
         order = await db["orders"].find_one({"_id": ObjectId(order_id)})
         
         if not order:

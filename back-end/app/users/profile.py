@@ -37,8 +37,9 @@ async def update_user_profile_logic(user_id: str, user_update: UserUpdate):
         if not existing_user:
             raise HTTPException(status_code=404, detail="User not found")
         
-        # Prepare update data
-        update_data = {k: v for k, v in user_update.dict(exclude_unset=True).items()}
+        # Prepare update data (supports both Pydantic model and pre-converted dict)
+        raw_data = user_update.dict(exclude_unset=True) if hasattr(user_update, "dict") else dict(user_update)
+        update_data = {k: v for k, v in raw_data.items() if k in {"name", "phone", "address", "date_of_birth"}}
         
         if not update_data:
             raise HTTPException(status_code=400, detail="No fields to update")

@@ -5,7 +5,10 @@ import OrderDetailsModal from '@/components/ui/OrderDetailsModal';
 import OrderManagementTable from '@/components/common/OrderManagementTable';
 import { useOrders } from '@/hooks/useOrders';
 
-const fetchSellerOrders = (params) => api.get('/seller/orders', { params });
+const fetchSellerOrders = (params = {}) => {
+  const query = new URLSearchParams(params).toString();
+  return api.get(`/seller/orders?${query}`);
+};
 const updateSellerOrderStatus = (id, status) => api.put(`/seller/orders/${id}/status?status=${status}`);
 
 const SellerOrdersPage = () => {

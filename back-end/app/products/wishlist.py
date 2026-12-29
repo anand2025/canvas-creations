@@ -29,7 +29,7 @@ async def get_wishlist_items_logic(user_id):
         if not wishlist or not wishlist.get("paintings"):
             return []
         
-        painting_ids = [ObjectId(pid) for pid in wishlist["paintings"]]
+        painting_ids = [ObjectId(pid) for pid in wishlist["paintings"] if ObjectId.is_valid(pid)]
         cursor = db["paintings"].find({"_id": {"$in": painting_ids}})
         
         paintings = []

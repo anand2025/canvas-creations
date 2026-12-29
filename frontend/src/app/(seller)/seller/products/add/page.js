@@ -11,16 +11,18 @@ export default function SellerAddProduct() {
   const handleSubmit = async (formData) => {
     setLoading(true);
     try {
-      if (!formData.title || !formData.price || !formData.image_url) {
-        alert("Please fill in all required fields");
+      const parsedPrice = parseFloat(formData.price);
+      const parsedStock = parseInt(formData.stock, 10);
+      if (!formData.title || !formData.image_url || Number.isNaN(parsedPrice) || parsedPrice < 0 || Number.isNaN(parsedStock) || parsedStock < 0) {
+        alert("Please fill in all required fields with valid non-negative price and stock values");
         setLoading(false);
         return;
       }
 
       await api.post('/seller/paintings', {
         ...formData,
-        price: parseFloat(formData.price),
-        stock: parseInt(formData.stock),
+        price: parsedPrice,
+        stock: parsedStock,
       });
       
       router.push('/seller/products');

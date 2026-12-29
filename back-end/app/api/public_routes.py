@@ -11,7 +11,7 @@ from app.schemas.category import CategoryCreate, CategoryOut
 from app.schemas.wishlist import WishlistCreate
 from app.schemas.address import AddressCreate, AddressUpdate, AddressOut
 from app.schemas.newsletter import NewsletterCreate, NewsletterOut
-from app.auth.auth import get_current_active_user
+from app.auth.auth import get_current_active_user, get_current_admin, get_current_seller
 
 # Import logic functions
 from app.users.users import create_user_logic
@@ -105,9 +105,9 @@ async def set_default_address(address_id: str, current_user: dict = Depends(get_
     return await set_default_address_logic(address_id, current_user["id"])
 
 # -------------------- PAINTINGS --------------------
-@router.post("/paintings", response_model=PaintingOut, description="Create a new painting. Requires active user authentication.")
-async def create_painting(painting: PaintingCreate, current_user: dict = Depends(get_current_active_user)):
-    return await create_painting_logic(painting)
+@router.post("/paintings", response_model=PaintingOut, description="Create a new painting. Requires seller or admin role.")
+async def create_painting(painting: PaintingCreate, current_user: dict = Depends(get_current_seller)):
+    return await create_painting_logic(painting, seller_id=current_user["id"])
 
 @router.get("/paintings", response_model=list[PaintingOut], description="Retrieve a list of all paintings.")
 async def get_paintings(category: str = None, sort_by: str = None, search: str = None, skip: int = 0, limit: int = 100):
@@ -125,16 +125,16 @@ async def get_bestsellers():
             doc.pop("_id")
             paintings.append(doc)
         return paintings
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        raise HTTPException(status_code=500, detail="Failed to load bestseller paintings")
 
 @router.get("/paintings/{id}", response_model=PaintingOut, description="Retrieve a specific painting by its ID.")
 async def get_painting(id: str):
     return await get_painting_logic(id)
 
 # -------------------- ORDERS --------------------
-@router.post("/orders", response_model=OrderOut, description="Create a new order. Requires active user authentication.")
-async def create_order(order: OrderCreate, current_user: dict = Depends(get_current_active_user)):
+@router.post("/orders", response_model=OrderOut, description="Create a new order (admin only; customers must use /checkout).")
+async def create_order(order: OrderCreate, current_admin: dict = Depends(get_current_admin)):
     return await create_order_logic(order)
 
 # -------------------- CHECKOUT --------------------
@@ -198,21 +198,21 @@ async def clear_cart(current_user: dict = Depends(get_current_active_user)):
     return await clear_cart_logic(current_user["id"])
 
 # -------------------- PAYMENTS --------------------
-@router.post("/payments", response_model=PaymentOut, description="Process a payment for an order. Requires active user authentication.")
-async def create_payment(payment: PaymentCreate, current_user: dict = Depends(get_current_active_user)):
+@router.post("/payments", response_model=PaymentOut, description="Record a payment (admin only).")
+async def create_payment(payment: PaymentCreate, current_admin: dict = Depends(get_current_admin)):
     return await create_payment_logic(payment)
 
 @router.post("/payments/create-razorpay-order", description="Create a Razorpay order.")
 async def create_order_razorpay(order_id: str, current_user: dict = Depends(get_current_active_user)):
-    return await create_razorpay_order(order_id)
+    return await create_razorpay_order(order_id, current_user["id"])
 
 @router.post("/payments/verify-razorpay-payment", description="Verify Razorpay payment.")
 async def verify_payment_razorpay(payment_data: dict, current_user: dict = Depends(get_current_active_user)):
-    return await verify_razorpay_payment(payment_data)
+    return await verify_razorpay_payment(payment_data, current_user["id"])
 
 # -------------------- CATEGORIES --------------------
-@router.post("/categories", response_model=CategoryOut, description="Create a new painting category. Requires active user authentication.")
-async def create_category(category: CategoryCreate, current_user: dict = Depends(get_current_active_user)):
+@router.post("/categories", response_model=CategoryOut, description="Create a new painting category. Requires seller or admin role.")
+async def create_category(category: CategoryCreate, current_user: dict = Depends(get_current_seller)):
     return await create_category_logic(category)
 
 @router.get("/categories", response_model=list[CategoryOut], description="Retrieve a list of all painting categories.")
@@ -223,6 +223,8 @@ async def get_categories():
 # -------------------- WISHLIST --------------------
 @router.post("/wishlist", description="Update the user's wishlist. Requires active user authentication.")
 async def update_wishlist(wishlist: WishlistCreate, current_user: dict = Depends(get_current_active_user)):
+    # Always bind wishlist updates to the authenticated user (prevent IDOR)
+    wishlist.user_id = current_user["id"]
     return await update_wishlist_logic(wishlist)
 
 @router.get("/wishlist", description="Retrieve the wishlist for a specific user. Requires active user authentication.")

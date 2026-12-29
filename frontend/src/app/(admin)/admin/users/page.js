@@ -91,7 +91,7 @@ export default function AdminUsers() {
               </div>
               <div className="p-3 bg-secondary-bg/50 rounded-xl border border-dashed border-[var(--border-color)]">
                 <p className="text-xs text-foreground/60">
-                   <span className="font-bold text-vibrant-teal">Note:</span> The initial password will be <code className="bg-secondary px-1 rounded">Seller@123</code>. The seller will be notified to change it upon login.
+                   <span className="font-bold text-vibrant-teal">Note:</span> A random 12-character temporary password will be generated and emailed to the seller, who should change it after logging in.
                 </p>
               </div>
               

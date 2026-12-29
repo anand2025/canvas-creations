@@ -6,6 +6,15 @@ from bson import ObjectId
 
 async def add_to_cart_logic(user_id: str, item):
     try:
+        if not ObjectId.is_valid(item.painting_id):
+            raise HTTPException(status_code=400, detail="Invalid painting ID")
+        if item.quantity <= 0:
+            raise HTTPException(status_code=400, detail="Quantity must be greater than zero")
+
+        painting = await db["paintings"].find_one({"_id": ObjectId(item.painting_id)})
+        if not painting:
+            raise HTTPException(status_code=404, detail="Painting not found")
+
         cart = await db["cart"].find_one({"user_id": user_id})
         if not cart:
             new_cart = {
@@ -33,8 +42,10 @@ async def add_to_cart_logic(user_id: str, item):
                 {"$set": {"items": items, "updated_at": datetime.utcnow()}}
             )
         return {"message": "Item added to cart"}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=500, detail="Failed to add item to cart")
 
 async def remove_from_cart_logic(user_id: str, painting_id: str):
     try:
@@ -43,18 +54,22 @@ async def remove_from_cart_logic(user_id: str, painting_id: str):
             {"$pull": {"items": {"painting_id": painting_id}}, "$set": {"updated_at": datetime.utcnow()}}
         )
         return {"message": "Item removed from cart"}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        raise HTTPException(status_code=500, detail="Failed to remove item from cart")
 
 async def update_cart_quantity_logic(user_id: str, item):
     try:
+        if item.quantity <= 0:
+            raise HTTPException(status_code=400, detail="Quantity must be greater than zero")
         await db["cart"].update_one(
             {"user_id": user_id, "items.painting_id": item.painting_id},
             {"$set": {"items.$.quantity": item.quantity, "updated_at": datetime.utcnow()}}
         )
         return {"message": "Cart updated"}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=500, detail="Failed to update cart")
 
 async def get_cart_logic(user_id: str):
     try:

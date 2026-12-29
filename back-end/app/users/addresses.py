@@ -8,7 +8,7 @@ from bson import ObjectId
 async def create_address_logic(user_id: str, address: AddressCreate):
     """Create a new address for a user"""
     try:
-        address_dict = address.dict()
+        address_dict = address.dict() if hasattr(address, "dict") else dict(address)
         address_dict["user_id"] = user_id
         address_dict["created_at"] = datetime.utcnow()
         address_dict["updated_at"] = datetime.utcnow()
@@ -74,8 +74,9 @@ async def update_address_logic(address_id: str, user_id: str, address_update: Ad
         if not existing:
             raise HTTPException(status_code=404, detail="Address not found")
         
-        # Prepare update data
-        update_data = {k: v for k, v in address_update.dict(exclude_unset=True).items()}
+        # Prepare update data (supports both Pydantic model and pre-converted dict)
+        raw_update = address_update.dict(exclude_unset=True) if hasattr(address_update, "dict") else dict(address_update)
+        update_data = {k: v for k, v in raw_update.items()}
         
         if not update_data:
             raise HTTPException(status_code=400, detail="No fields to update")

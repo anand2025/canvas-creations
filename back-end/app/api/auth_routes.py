@@ -1,7 +1,7 @@
 # backend/app/api/auth_routes.py
 from fastapi import APIRouter, HTTPException, status, Depends, Body
 from fastapi.security import OAuth2PasswordRequestForm
-from app.schemas.user import UserCreate, UserOut
+from app.schemas.user import UserCreate, UserOut, UserRole, validate_password_strength
 from app.auth.auth import (
     create_access_token, 
     create_refresh_token, 
@@ -33,9 +33,10 @@ async def register(request: Request, user: UserCreate, background_tasks: Backgro
     if existing_user:
          raise HTTPException(status_code=400, detail="Email already registered")
     
-    # Hash password
+    # Hash password and force safe default role (prevent mass-assignment privilege escalation)
     user_dict = user.dict()
     user_dict["password"] = get_password_hash(user.password)
+    user_dict["role"] = UserRole.CUSTOMER
     user_dict["created_at"] = datetime.utcnow()
     user_dict["is_disabled"] = False
     user_dict["is_verified"] = False # Require email verification
@@ -101,8 +102,9 @@ async def login(request: Request, form_data: OAuth2PasswordRequestForm = Depends
         "token_type": "bearer",
         "user": {
             "id": user_id,
+            "name": user.get("name", ""),
             "email": user["email"],
-            "role": user.get("role", "user")
+            "role": user.get("role", UserRole.CUSTOMER)
         }
     }
 
@@ -121,6 +123,8 @@ async def refresh(refresh_token: str = Body(..., embed=True)):
     except jwt.PyJWTError:
         raise HTTPException(status_code=401, detail="Invalid refresh token")
         
+    if not ObjectId.is_valid(user_id):
+        raise HTTPException(status_code=401, detail="Invalid refresh token")
     user = await db["users"].find_one({"_id": ObjectId(user_id)})
     if not user or user.get("is_disabled"):
         raise HTTPException(status_code=401, detail="User not found or disabled")
@@ -142,26 +146,32 @@ async def forgot_password(request: Request, background_tasks: BackgroundTasks, e
     return {"message": "If this email is registered, you will receive a reset link shortly."}
 
 @router.post("/reset-password", description="Reset password using a valid reset token.")
-async def reset_password(token: str = Body(..., embed=True), new_password: str = Body(..., embed=True)):
+@limiter.limit("5/minute")
+async def reset_password(request: Request, token: str = Body(..., embed=True), new_password: str = Body(..., embed=True)):
     email = verify_password_reset_token(token)
     if not email:
         raise HTTPException(status_code=400, detail="Invalid or expired reset token")
     
-    # Validation of password strength could be added here similar to UserCreate
+    try:
+        validate_password_strength(new_password)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    
     hashed_password = get_password_hash(new_password)
     
     res = await db["users"].update_one(
         {"email": email},
-        {"$set": {"password": hashed_password, "is_verified": True}}
+        {"$set": {"password": hashed_password}}
     )
     
-    if res.modified_count == 0:
-        raise HTTPException(status_code=500, detail="Failed to update password")
+    if res.matched_count == 0:
+        raise HTTPException(status_code=404, detail="User not found")
         
     return {"message": "Password updated successfully"}
 
 @router.post("/guest-login", description="Authenticate as a guest admin for inspection purposes.")
-async def guest_login():
+@limiter.limit("10/minute")
+async def guest_login(request: Request):
     guest_email = "guest@canvascreations.com"
     
     # Check if guest user exists
@@ -199,6 +209,7 @@ async def guest_login():
         "token_type": "bearer",
         "user": {
             "id": user_id,
+            "name": user.get("name", "Guest Admin"),
             "email": user["email"],
             "role": user.get("role", "admin")
         }

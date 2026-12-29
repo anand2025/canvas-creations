@@ -40,8 +40,8 @@ async def generate_product_description(title: str, category: str, tags: list = N
     try:
         response = model.generate_content(prompt)
         return response.text.strip()
-    except Exception as e:
-        return f"Error generating description: {str(e)}"
+    except Exception:
+        return "Failed to generate description. Please try again later."
 
 async def get_chat_response(message: str, history: list = None) -> str:
     """
@@ -76,5 +76,5 @@ async def get_chat_response(message: str, history: list = None) -> str:
     try:
         response = chat.send_message(f"{system_context}\n\nUser: {message}")
         return response.text.strip()
-    except Exception as e:
-        return f"I'm sorry, I'm having a little trouble connecting right now. Error: {str(e)}"
+    except Exception:
+        return "I'm sorry, I'm having a little trouble connecting right now. Please try again shortly!"

@@ -1,3 +1,5 @@
+import asyncio
+import html
 import smtplib
 import os
 import logging
@@ -43,12 +45,15 @@ async def send_email(
 
     msg.attach(MIMEText(html_content, "html"))
 
-    try:
-        # Use a context manager to ensure connection is closed
+    def _send_smtp():
         with smtplib.SMTP(smtp_host, smtp_port) as server:
             server.starttls()  # Secure the connection
             server.login(smtp_user, smtp_pass)
             server.send_message(msg)
+
+    try:
+        # Offload blocking SMTP I/O to a worker thread so the async event loop stays responsive
+        await asyncio.to_thread(_send_smtp)
             
         logger.info(f"Successfully sent email to {to_email}")
         return True
@@ -77,15 +82,18 @@ async def send_welcome_email(email: str):
     return await send_email(email, subject, html_content)
 
 async def send_seller_welcome_email(name: str, email: str, password: str):
+    safe_name = html.escape(name)
+    safe_email = html.escape(email)
+    safe_password = html.escape(password)
     subject = "Welcome to CanvasCreations - Seller Account Created"
     html_content = f"""
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #eee; border-radius: 10px;">
         <h2 style="color: #FF007F; text-align: center;">Welcome to CanvasCreations as a Seller! 🎨</h2>
-        <p>Hi {name},</p>
+        <p>Hi {safe_name},</p>
         <p>You have been added as a seller on CanvasCreations. You can now log in and start managing your products.</p>
         <div style="background-color: #f9f9f9; padding: 15px; border-radius: 8px; margin: 20px 0;">
-            <p><strong>Login Email:</strong> {email}</p>
-            <p><strong>Temporary Password:</strong> {password}</p>
+            <p><strong>Login Email:</strong> {safe_email}</p>
+            <p><strong>Temporary Password:</strong> {safe_password}</p>
         </div>
         <p>Please log in and <strong>change your password</strong> immediately for security.</p>
         <div style="text-align: center; margin-top: 30px;">

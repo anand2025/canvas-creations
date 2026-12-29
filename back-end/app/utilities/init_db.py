@@ -21,7 +21,7 @@ async def init_indexes():
         
         # Orders & Reviews collections
         await db["orders"].create_index("user_id")
-        await db["reviews"].create_index("product_id")
+        await db["reviews"].create_index("painting_id")
         
         logger.info("Successfully initialized MongoDB indexes.")
     except Exception as e:

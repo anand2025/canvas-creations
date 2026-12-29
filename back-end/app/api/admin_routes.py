@@ -51,14 +51,14 @@ async def get_dashboard_stats(current_admin: dict = Depends(get_current_admin)):
 async def get_all_users(current_admin: dict = Depends(get_current_admin)):
     try:
         users = []
-        cursor = db["users"].find()
+        cursor = db["users"].find({}, {"password": 0})
         async for user in cursor:
             user["id"] = str(user["_id"])
             user.pop("_id")
             users.append(user)
         return users
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        raise HTTPException(status_code=500, detail="Failed to fetch users")
 
 @router.post("/sellers", response_model=UserOut, description="Create a new seller account. Admin only.")
 @limiter.limit("5/minute")
@@ -154,28 +154,40 @@ async def create_painting(painting: PaintingCreate, current_admin: dict = Depend
 @router.put("/paintings/{id}", description="Update an existing painting by ID. Admin only.")
 async def update_painting(id: str, painting: PaintingCreate, current_admin: dict = Depends(get_current_admin)):
     try:
+        if not ObjectId.is_valid(id):
+            raise HTTPException(status_code=400, detail="Invalid painting ID")
         update_data = painting.dict()
-        await db["paintings"].update_one({"_id": ObjectId(id)}, {"$set": update_data})
+        res = await db["paintings"].update_one({"_id": ObjectId(id)}, {"$set": update_data})
+        if res.matched_count == 0:
+            raise HTTPException(status_code=404, detail="Painting not found")
         updated = await db["paintings"].find_one({"_id": ObjectId(id)})
         updated["id"] = str(updated["_id"])
         updated.pop("_id")
         return updated
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=500, detail="Failed to update painting")
 
 @router.delete("/paintings/{id}", description="Delete a painting by ID. Admin only.")
 async def delete_painting(id: str, current_admin: dict = Depends(get_current_admin)):
     try:
+        if not ObjectId.is_valid(id):
+            raise HTTPException(status_code=400, detail="Invalid painting ID")
         res = await db["paintings"].delete_one({"_id": ObjectId(id)})
         if res.deleted_count == 0:
             raise HTTPException(status_code=404, detail="Painting not found")
         return {"message": "Painting deleted"}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=500, detail="Failed to delete painting")
 
 @router.put("/paintings/{id}/bestseller", response_model=PaintingOut, description="Toggle bestseller status. Admin only.")
 async def update_bestseller_status(id: str, is_bestseller: bool, current_admin: dict = Depends(get_current_admin)):
     try:
+        if not ObjectId.is_valid(id):
+            raise HTTPException(status_code=400, detail="Invalid painting ID")
         updated = await db["paintings"].find_one_and_update(
             {"_id": ObjectId(id)},
             {"$set": {"is_bestseller": is_bestseller}},
@@ -187,8 +199,10 @@ async def update_bestseller_status(id: str, is_bestseller: bool, current_admin: 
         updated["id"] = str(updated["_id"])
         updated.pop("_id")
         return updated
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=500, detail="Failed to update bestseller status")
 
 @router.get("/payments", response_model=list[PaymentOut], description="Get a list of all payments. Admin only.")
 async def get_all_payments(current_admin: dict = Depends(get_current_admin)):
@@ -254,6 +268,10 @@ async def view_inventory(current_admin: dict = Depends(get_current_admin)):
 @router.post("/inventory/{painting_id}", response_model=PaintingOut, description="Update stock of a specific painting. Admin only.")
 async def update_inventory(painting_id: str, stock: int, current_admin: dict = Depends(get_current_admin)):
     try:
+        if not ObjectId.is_valid(painting_id):
+            raise HTTPException(status_code=400, detail="Invalid painting ID")
+        if stock < 0:
+            raise HTTPException(status_code=400, detail="Stock cannot be negative")
         # Check if the painting exists
         painting = await db["paintings"].find_one({"_id": ObjectId(painting_id)})
         if not painting:
@@ -266,13 +284,17 @@ async def update_inventory(painting_id: str, stock: int, current_admin: dict = D
             return_document=True
         )
         return serialize_doc(updated_painting)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error updating inventory: {e}")
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=500, detail="Error updating inventory")
 
 # 3. Increase/Decrease stock after an order
 @router.put("/inventory/{painting_id}", response_model=PaintingOut, description="Adjust stock (increase/decrease) of a specific painting. Admin only.")
 async def adjust_inventory(painting_id: str, quantity: int, current_admin: dict = Depends(get_current_admin)):
     try:
+        if not ObjectId.is_valid(painting_id):
+            raise HTTPException(status_code=400, detail="Invalid painting ID")
         # Check if the painting exists
         painting = await db["paintings"].find_one({"_id": ObjectId(painting_id)})
         if not painting:
@@ -289,12 +311,16 @@ async def adjust_inventory(painting_id: str, quantity: int, current_admin: dict 
             return_document=True
         )
         return serialize_doc(updated_painting)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error adjusting inventory: {e}")
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=500, detail="Error adjusting inventory")
 
 @router.put("/orders/{order_id}/status", response_model=OrderOut, description="Update status of an order. Admin only.")
 async def update_order_status(order_id: str, status: str, current_admin: dict = Depends(get_current_admin)):
     try:
+        if not ObjectId.is_valid(order_id):
+            raise HTTPException(status_code=400, detail="Invalid order ID")
         # Validate status
         valid_statuses = ["pending", "processing", "shipped", "delivered", "cancelled"]
         if status not in valid_statuses:
@@ -312,8 +338,10 @@ async def update_order_status(order_id: str, status: str, current_admin: dict = 
             return_document=True
         )
         return serialize_order(updated_order)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error updating order status: {e}")
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=500, detail="Error updating order status")
 
 # -------------------- NEWSLETTER --------------------
 @router.post("/newsletter/send", description="Send a bulk email to all newsletter subscribers. Admin only.")

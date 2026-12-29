@@ -74,6 +74,8 @@ async def create_seller_painting(request: Request, painting: PaintingCreate, cur
 @router.put("/paintings/{id}", response_model=PaintingOut, description="Update seller's painting.")
 async def update_seller_painting(id: str, painting: PaintingCreate, current_seller: dict = Depends(get_current_seller)):
     try:
+        if not ObjectId.is_valid(id):
+            raise HTTPException(status_code=400, detail="Invalid painting ID")
         seller_id = str(current_seller["id"])
         # Check ownership
         existing = await db["paintings"].find_one({"_id": ObjectId(id)})
@@ -83,17 +85,22 @@ async def update_seller_painting(id: str, painting: PaintingCreate, current_sell
             raise HTTPException(status_code=403, detail="Not authorized to update this painting")
             
         update_data = painting.dict()
-        update_data["seller_id"] = seller_id # Ensure seller_id doesn't change
+        # Preserve original seller ownership when edited by an admin
+        update_data["seller_id"] = existing.get("seller_id") or seller_id
         
         await db["paintings"].update_one({"_id": ObjectId(id)}, {"$set": update_data})
         updated = await db["paintings"].find_one({"_id": ObjectId(id)})
         return serialize_doc(updated)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=500, detail="Failed to update painting")
 
 @router.delete("/paintings/{id}", description="Delete seller's painting.")
 async def delete_seller_painting(id: str, current_seller: dict = Depends(get_current_seller)):
     try:
+        if not ObjectId.is_valid(id):
+            raise HTTPException(status_code=400, detail="Invalid painting ID")
         seller_id = str(current_seller["id"])
         # Check ownership
         existing = await db["paintings"].find_one({"_id": ObjectId(id)})
@@ -104,8 +111,10 @@ async def delete_seller_painting(id: str, current_seller: dict = Depends(get_cur
             
         await db["paintings"].delete_one({"_id": ObjectId(id)})
         return {"message": "Painting deleted"}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=500, detail="Failed to delete painting")
 
 @router.get("/orders", response_model=PaginatedOrdersResponse, description="Get orders containing seller's products.")
 async def get_seller_orders(
@@ -147,6 +156,8 @@ async def get_seller_orders(
 @router.put("/orders/{order_id}/status", response_model=OrderOut, description="Update status of an order containing seller's products.")
 async def update_seller_order_status(order_id: str, status: str, current_seller: dict = Depends(get_current_seller)):
     try:
+        if not ObjectId.is_valid(order_id):
+            raise HTTPException(status_code=400, detail="Invalid order ID")
         seller_id = str(current_seller["id"])
         
         # Validate status
@@ -166,8 +177,10 @@ async def update_seller_order_status(order_id: str, status: str, current_seller:
             return_document=True
         )
         return serialize_order(updated_order)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=500, detail="Failed to update order status")
 
 @router.get("/reviews", response_model=list[ReviewOut], description="Get a list of all reviews for seller's products.")
 async def get_seller_reviews(current_seller: dict = Depends(get_current_seller)):
